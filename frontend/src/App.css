@@ -1,0 +1,3 @@
+/* Global resets are provided by Tailwind preflight in index.css.
+   Do not reset margin/padding here: unlayered rules override utility classes
+   such as mx-auto, mt-*, mb-* and break layout alignment. */

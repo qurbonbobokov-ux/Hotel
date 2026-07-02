@@ -1,0 +1,34 @@
+# Backend
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+.idea/
+*.swp
+*.swo
+
+# Frontend
+node_modules/
+frontend/dist/
+build/
+.next/
+*.tsbuildinfo
+.env.local
+.env.*.local
+
+# Dependency lock files are committed for reproducible installs.
+yarn.lock
+
+# IDE
+.DS_Store
+*.code-workspace
+*.log
+logs/
+
+# Environment
+.env
+.env.development
+.env.production

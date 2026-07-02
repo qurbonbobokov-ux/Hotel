@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TajikistanHotels.Admin/TajikistanHotels.Admin.csproj" />
+  <Project Path="TajikistanHotels.API/TajikistanHotels.API.csproj" />
+  <Project Path="TajikistanHotels.Application/TajikistanHotels.Application.csproj" />
+  <Project Path="TajikistanHotels.Domain/TajikistanHotels.Domain.csproj" />
+  <Project Path="TajikistanHotels.Infrastructure/TajikistanHotels.Infrastructure.csproj" />
+</Solution>

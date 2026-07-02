@@ -1,0 +1,255 @@
+═══════════════════════════════════════════════════════════════════════════════
+    TAJIKISTANHOTELS - QUICK REFERENCE CARD
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 RUNNING THE PROJECT
+═══════════════════════════════════════════════════════════════════════════════
+
+Terminal 1 (Backend):
+  $ cd /Users/user/Desktop/DOTNET/Final/Hotels/TajikistanHotels.API
+  $ dotnet run
+  ✓ Runs on: http://localhost:5000
+
+Terminal 2 (Frontend):
+  $ cd /Users/user/Desktop/DOTNET/Final/Hotels/frontend
+  $ npm run dev
+  ✓ Runs on: http://localhost:5173
+
+Open Browser:
+  → http://localhost:5173
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 PROJECT STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+Hotels/
+├── frontend/                   ← React app (npm run dev)
+│   ├── src/components/        ← Navbar, Footer
+│   ├── src/pages/             ← Home, Search, HotelDetails, etc.
+│   ├── src/services/          ← API client (api.ts)
+│   ├── src/stores/            ← Auth state (authStore.ts)
+│   └── .env                   ← API_URL configuration
+│
+└── TajikistanHotels.API/       ← .NET API (dotnet run)
+    ├── Models/                ← User, Hotel, Room, Booking, Review
+    ├── Controllers/           ← Auth, Hotels, Bookings, Reviews
+    ├── Data/                  ← DbContext, DbInitializer
+    ├── Services/              ← AuthService
+    └── appsettings.json       ← Database & JWT config
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS (All at http://localhost:5000/api/)
+═══════════════════════════════════════════════════════════════════════════════
+
+AUTH:
+  POST   /auth/login          - Login user
+  POST   /auth/register       - Register new user
+
+HOTELS:
+  GET    /hotels              - Get all hotels (filters: city, minPrice, maxPrice)
+  GET    /hotels/{id}         - Get hotel details
+
+BOOKINGS (requires token):
+  GET    /bookings/my         - Get user's bookings
+  POST   /bookings            - Create booking
+  DELETE /bookings/{id}       - Cancel booking
+
+REVIEWS:
+  GET    /reviews/hotel/{id}  - Get reviews for hotel
+  POST   /reviews             - Add review (requires token)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🗄️ DATABASE
+═══════════════════════════════════════════════════════════════════════════════
+
+PostgreSQL Connection:
+  Host:     localhost
+  Port:     5432
+  Database: tajikistan_hotels
+  User:     postgres
+  Password: 28022001
+
+Auto-Created Tables:
+  ✓ Hotels (5 sample hotels)
+  ✓ Rooms (15 sample rooms - 3 per hotel)
+  ✓ Bookings
+  ✓ Reviews
+  ✓ Users
+  ✓ Favorites
+  ✓ AspNetRoles
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 TEST CREDENTIALS
+═══════════════════════════════════════════════════════════════════════════════
+
+Create your own account by registering on the app, OR
+
+Sample Hotels to Search:
+  City: Dushanbe        → 2 hotels
+  City: Khujand         → 1 hotel (Khujand Palace)
+  City: Khorog          → 1 hotel (Penj Mountain Resort)
+  City: Ishkashim       → 1 hotel (Lake Qarakul Resort)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚡ BUILD COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+Frontend:
+  npm install             - Install dependencies
+  npm run dev             - Start development server
+  npm run build           - Build for production
+  npm run preview         - Preview production build
+
+Backend:
+  dotnet restore          - Download NuGet packages
+  dotnet build            - Build project
+  dotnet run              - Run with auto-reload
+  dotnet publish -c Release  - Publish for production
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION FILES
+═══════════════════════════════════════════════════════════════════════════════
+
+START HERE:
+  QUICK_START.md          - How to run in 2 minutes
+  SETUP.md                - Detailed setup instructions
+
+LEARN MORE:
+  PROJECT_STRUCTURE.md    - Architecture overview
+  TESTING_GUIDE.md        - Complete test scenarios
+  SUMMARY.md              - Project summary
+
+REFERENCE:
+  CHECKLIST.md            - Before submission checklist
+  QUICK_REFERENCE.txt     - This file
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎨 SAMPLE HOTELS (Pre-loaded in Database)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Grand Dushanbe Hotel          Dushanbe     $250/night  ⭐ 4.8
+2. Khujand Palace                Khujand      $180/night  ⭐ 4.6
+3. Penj Mountain Resort          Khorog       $200/night  ⭐ 4.7
+4. Dushanbe Central Plaza        Dushanbe     $150/night  ⭐ 4.5
+5. Lake Qarakul Resort           Ishkashim    $220/night  ⭐ 4.9
+
+Each hotel has 3 room types:
+  • Standard Room (base price)
+  • Deluxe Room (+$50)
+  • Suite (+$150)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Port 5000 already in use?
+  → Kill process: lsof -i :5000 && kill -9 [PID]
+  → Or change port in Program.cs
+
+Can't connect to database?
+  → Check PostgreSQL is running
+  → Verify password: 28022001
+  → Check appsettings.json connection string
+
+Frontend can't reach API?
+  → Verify backend running on :5000
+  → Check .env has VITE_API_URL
+  → Check CORS is enabled (it is by default)
+
+npm modules fail?
+  → rm -rf node_modules package-lock.json
+  → npm install
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ TESTING CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+Quick Test (2 minutes):
+  [ ] Start backend & frontend
+  [ ] Open http://localhost:5173
+  [ ] Click "Register"
+  [ ] Fill form and click "Register"
+  [ ] Search for "Dushanbe"
+  [ ] Click a hotel
+  [ ] Click "Book Now"
+  [ ] Fill booking form
+  [ ] Click "Confirm Booking"
+  [ ] Should show success message
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 TECH STACK
+═══════════════════════════════════════════════════════════════════════════════
+
+Frontend:
+  React 19 + TypeScript
+  Vite (bundler)
+  Tailwind CSS
+  React Router (routing)
+  Zustand (state)
+  React Query (data)
+  Axios (HTTP)
+
+Backend:
+  ASP.NET Core 10 + C#
+  Entity Framework Core (ORM)
+  PostgreSQL
+  JWT Authentication
+  RESTful API
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 DEPLOYMENT (When Ready)
+═══════════════════════════════════════════════════════════════════════════════
+
+Frontend:
+  npm run build          → Creates frontend/dist/
+  Deploy to: Vercel, Netlify, or any static host
+
+Backend:
+  dotnet publish -c Release  → Publishes binaries
+  Deploy to: Railway, Render, Azure App Service
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 QUICK TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Frontend has hot-reload - changes update instantly
+2. Backend has hot-reload - code changes update instantly
+3. Database persists between restarts
+4. Use DevTools (F12) to debug - check Network and Console tabs
+5. All sample data loads automatically on first run
+6. No need to manually create database or tables
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 KEY FILES TO KNOW
+═══════════════════════════════════════════════════════════════════════════════
+
+Frontend Key Files:
+  src/App.tsx                    - Main routing
+  src/services/api.ts            - API client
+  src/stores/authStore.ts        - Auth state
+  src/pages/Home.tsx             - Home page
+
+Backend Key Files:
+  Program.cs                     - Startup config
+  Data/AppDbContext.cs           - Database config
+  Services/AuthService.cs        - Authentication
+  Controllers/HotelsController.cs - Hotel API
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Happy Coding! Good luck with your final project! 🎉
+
+═══════════════════════════════════════════════════════════════════════════════
